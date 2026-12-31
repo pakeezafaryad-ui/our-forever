@@ -85,10 +85,17 @@ document.getElementById("photoInput")
     contractPhoto.src = imageURL;
 
     contractPhoto.style.display = "block";
+
+    const finalPhoto =
+        document.getElementById("finalPhoto");
+
+    finalPhoto.src = imageURL;
+
+    finalPhoto.style.display = "block";
 });
 
 
-/* Sign our forever contract */
+/* Generate personalized signed contract */
 
 function sign() {
 
@@ -111,9 +118,34 @@ function sign() {
 
     error.textContent = "";
 
-    document.getElementById("signed").textContent =
-        "Signed with love and care by "
-        + name + " ♡";
+    /* Insert user's name */
+
+    document.getElementById("admitName").textContent =
+        name;
+
+    document.getElementById("finalSignature").textContent =
+        name;
+
+    document.getElementById("printedName").textContent =
+        name;
+
+    /* Automatically insert signing date */
+
+    const today = new Date();
+
+    const formattedDate = today.toLocaleDateString(
+        "en-GB",
+        {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        }
+    );
+
+    document.getElementById("signedDate").textContent =
+        "Signed on " + formattedDate + " ♡";
+
+    /* Open final signed contract */
 
     next();
 }
