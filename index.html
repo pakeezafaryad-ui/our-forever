@@ -1,376 +1,328 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+  <title>Our Forever ♡</title>
 
-    <title>For My Favorite Person ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com" crossorigin>
 
-    <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,600&display=swap"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<div id="roses"></div>
+  <div id="roses"></div>
 
-<main id="app">
+  <!-- PAGE 1 -->
+  <section id="page1" class="page active">
+    <div class="content">
+      <img src="assets/cat.jpg"
+           class="cute-image"
+           alt="Cute cat">
 
-    <!-- Page 1 -->
+      <p>hey you!</p>
+      <p>i made something special for you ♡</p>
+      <p>will you see it?</p>
 
-    <section class="page active">
+      <div class="buttons">
+        <button onclick="goToPage(2)">yes ♡</button>
+        <button id="noButton">no</button>
+      </div>
+    </div>
+  </section>
 
-        <img class="cat"
-             src="assets/cat.jpg"
-             alt="Cute cat">
+  <!-- PAGE 2 -->
+  <section id="page2" class="page">
+    <div class="content">
+      <img src="assets/flowers.jpg"
+           class="cute-image"
+           alt="Flowers">
 
-        <p>
-            hey you!
-            <br>
-            i made something special for you ♡
-            <br>
-            will you see it?
-        </p>
+      <h1>Before We Begin ♡</h1>
 
-        <button onclick="next()">yes ♡</button>
+      <p>Some people make life a little brighter,</p>
+      <p>a little warmer, and a lot more beautiful.</p>
 
-        <button id="no">no</button>
+      <p>
+        You are someone I never want to take
+        for granted.
+      </p>
 
-    </section>
+      <p>
+        So before we enter another year,
+        I made something just for you.
+      </p>
 
+      <div class="buttons">
+        <button onclick="goToPage(3)">continue ♡</button>
+        <button class="secondary"
+                onclick="goToPage(1)">back</button>
+      </div>
+    </div>
+  </section>
 
-    <!-- Page 2 -->
+  <!-- PAGE 3 -->
+  <section id="page3" class="page">
+    <div class="content">
+      <h1>Our Little Photo Booth ♡</h1>
 
-    <section class="page">
+      <p>Let's make a little memory.</p>
 
-        <img class="cat"
-             src="assets/flowers.jpg"
-             alt="Flowers">
+      <div class="photo-booth">
+        <img id="preview"
+             alt="Your uploaded picture"
+             hidden>
 
-        <h2>Happy New Year, My Favorite Person!!</h2>
-
-        <p>
-            Out of all the beautiful things
-            this year gave me,
-            having you was my favorite. ♡
-        </p>
-
-        <button onclick="next()">next ♡</button>
-
-    </section>
-
-
-    <!-- Page 3 -->
-
-    <section class="page">
-
-        <h2>Our Little Memory ♡</h2>
-
-        <label class="upload">
-
-            <span>📸</span>
-
-            Upload our picture ♡
-
-            <input type="file"
-                   id="photoInput"
-                   accept="image/*">
-
-        </label>
-
-        <div id="ourPhotoBox"
-             class="photo personal-photo">
-
-            <small>♡ PHOTO BOOTH ♡</small>
-
-            <img id="ourPhoto"
-                 alt="Our picture">
-
-            <b>Us, Always ♡</b>
-
+        <div id="photoPlaceholder">
+          ♡
+          <p>Your beautiful memory goes here</p>
         </div>
 
-        <button onclick="next()">
-            open secret note ♡
+        <div class="photo-caption">
+          PHOTO BOOTH ♡
+        </div>
+      </div>
+
+      <label for="photoInput" class="button">
+        upload our picture ♡
+      </label>
+
+      <input type="file"
+             id="photoInput"
+             accept="image/*"
+             hidden>
+
+      <p class="small-text">
+        Choose any picture you want to keep
+        in our little contract.
+      </p>
+
+      <div class="buttons">
+        <button onclick="goToPage(4)">
+          continue ♡
         </button>
 
-    </section>
+        <button class="secondary"
+                onclick="goToPage(2)">
+          back
+        </button>
+      </div>
+    </div>
+  </section>
 
+  <!-- PAGE 4 -->
+  <section id="page4" class="page">
+    <div class="content">
+      <img src="assets/cat.jpg"
+           class="cute-image small-image"
+           alt="Cute cat">
 
-    <!-- Page 4 -->
+      <h1>One Little Promise ♡</h1>
 
-    <section class="page letter">
+      <p>
+        No matter where life takes us,
+        I hope we always find reasons to smile.
+      </p>
 
-        <h2>To My Favorite Person, ♡</h2>
+      <p>
+        More laughter, more memories,
+        more late-night conversations,
+        and more moments worth keeping.
+      </p>
 
-        <p>
-            I don't know if you realize
-            how much you mean to me.
-        </p>
+      <p>
+        And now, something official
+        from the bottom of my heart...
+      </p>
 
-        <p>
-            Your presence makes ordinary
-            days feel special, difficult
-            moments feel lighter and happy
-            moments even more beautiful.
-        </p>
-
-        <p>
-            Thank you for every conversation,
-            every laugh, every memory
-            and every little moment.
-        </p>
-
-        <p>
-            No matter where life takes us,
-            I hope we always remain a
-            beautiful part of each other's lives.
-        </p>
-
-        <p>
-            You are someone I will always
-            be grateful for. ♡
-        </p>
-
-        <button onclick="next()">continue ♡</button>
-
-    </section>
-
-
-    <!-- Page 5 -->
-
-    <section class="page">
-
-        <div class="envelope" onclick="next()">
-            💌
-        </div>
-
-        <h2>One little promise...</h2>
-
-        <p>
-            Something I want us to carry
-            into every new year. ♡
-        </p>
-
-        <button onclick="next()">open ♡</button>
-
-    </section>
-
-
-    <!-- Page 6: Contract form -->
-
-    <section class="page letter contract">
-
-        <img id="contractPhoto"
-             class="contract-photo"
-             alt="Our picture">
-
-        <h2>Our Forever Contract ♡</h2>
-
-        <p>
-            I promise to value you,
-            care for you and always
-            cherish the place you hold
-            in my life.
-        </p>
-
-        <p>
-            I promise to stand beside you
-            through happiness and sadness,
-            through victories and difficult days.
-        </p>
-
-        <p>
-            I promise to listen when you
-            need someone, celebrate your
-            achievements and remind you
-            how important you are.
-        </p>
-
-        <p>
-            No matter how busy life gets,
-            how far apart we may be
-            or how much time passes,
-            I promise to keep making
-            time for you.
-        </p>
-
-        <p>
-            With every new year, I hope
-            we continue choosing to be
-            there for each other and
-            creating beautiful memories.
-        </p>
-
-        <p>
-            In 2027 and every year after,
-            may we always have each other
-            to count on. ♡
-        </p>
-
-        <label class="agreement">
-
-            <input type="checkbox" id="agree">
-
-            I promise to cherish you,
-            care for you and keep choosing
-            to be by your side. ♡
-
-        </label>
-
-        <input type="text"
-               id="name"
-               placeholder="Sign your name here ♡"
-               maxlength="60">
-
-        <button onclick="sign()">
-            sign our forever contract ♡
+      <div class="buttons">
+        <button onclick="goToPage(5)">
+          open the contract ♡
         </button>
 
-        <p id="error"></p>
+        <button class="secondary"
+                onclick="goToPage(3)">
+          back
+        </button>
+      </div>
+    </div>
+  </section>
 
-    </section>
+  <!-- PAGE 5 -->
+  <section id="page5" class="page contract-page">
 
+    <article id="contract" class="contract">
 
-    <!-- Page 7: Final signed contract -->
+      <div class="contract-header">
 
-    <section class="page letter signed-contract">
+        <div class="contract-photo">
+          <img id="contractPhoto"
+               alt="Our memory"
+               hidden>
 
-        <div class="contract-header">
-
-            <img id="finalPhoto"
-                 class="final-photo"
-                 alt="Our picture">
-
-            <div>
-
-                <small>WITH ALL MY HEART ♡</small>
-
-                <h2>
-                    Our Forever
-                    <br>
-                    Contract ♡
-                </h2>
-
-            </div>
-
+          <span id="contractPlaceholder">
+            ♡
+          </span>
         </div>
 
-        <div class="contract-divider"></div>
-
-        <p>
-            I, <strong id="admitName"></strong>,
-            with all my heart, willingly
-            admit and promise that:
-        </p>
-
-        <p>
-            I will cherish you, value your
-            presence and never take the
-            beautiful place you hold in
-            my life for granted.
-        </p>
-
-        <p>
-            I will be there for you in
-            happiness and sadness, in
-            laughter and tears, in victories
-            and difficult moments.
-        </p>
-
-        <p>
-            I will make time for you,
-            listen to you, support your
-            dreams and celebrate every
-            little achievement of yours.
-        </p>
-
-        <p>
-            No matter how many years pass,
-            how much life changes or how
-            far apart we may be, I will
-            continue choosing to be
-            there for you.
-        </p>
-
-        <p>
-            I promise to cherish our
-            memories, create new ones
-            and carry this beautiful
-            connection into 2027 and
-            every year that follows.
-        </p>
-
-        <p class="final-promise">
-            Today, tomorrow and through
-            all the years to come,
-            you will always have a
-            special place in my heart. ♡
-        </p>
-
-        <div class="contract-divider"></div>
-
-        <div class="signature-area">
-
-            <small>SIGNED WITH ALL MY HEART</small>
-
-            <div id="finalSignature"
-                 class="signature">
-            </div>
-
-            <div class="signature-line"></div>
-
-            <strong id="printedName"></strong>
-
-            <p id="signedDate"></p>
-
+        <div class="contract-title">
+          <small>WITH ALL MY HEART ♡</small>
+          <h1>Our Forever<br>Contract ♡</h1>
         </div>
 
-        <button onclick="next()">
-            one last surprise ♡
+      </div>
+
+      <hr>
+
+      <p>
+        I, <strong class="name-display">________</strong>,
+        with all my heart, willingly admit and promise
+        that:
+      </p>
+
+      <p>
+        I will cherish you, value your presence
+        and never take the beautiful place you hold
+        in my life for granted.
+      </p>
+
+      <p>
+        I will be there for you in happiness and
+        sadness, in laughter and tears, in victories
+        and difficult moments.
+      </p>
+
+      <p>
+        I will make time for you, listen to you,
+        support your dreams and celebrate every
+        little achievement of yours.
+      </p>
+
+      <p>
+        No matter how many years pass, how much
+        life changes or how far apart we may be,
+        I will continue choosing to be there for you.
+      </p>
+
+      <p>
+        I promise to cherish our memories, create
+        new ones and carry this beautiful connection
+        into 2027 and every year that follows.
+      </p>
+
+      <p class="final-promise">
+        Today, tomorrow and through all the years
+        to come, you will always have a special
+        place in my heart. ♡
+      </p>
+
+      <hr>
+
+      <div id="signForm" class="sign-form">
+        <p>Make it official ♡</p>
+
+        <input id="nameInput"
+               type="text"
+               placeholder="Enter your name">
+
+        <button onclick="signContract()">
+          sign with love ♡
+        </button>
+      </div>
+
+      <div id="signatureArea" class="signature-area" hidden>
+        <small>SIGNED WITH ALL MY HEART</small>
+
+        <div id="signature" class="signature"></div>
+
+        <div class="signature-line"></div>
+
+        <strong class="name-display"></strong>
+
+        <p id="signDate"></p>
+      </div>
+
+    </article>
+
+    <div id="contractActions"
+         class="buttons contract-actions" hidden>
+
+      <button onclick="goToPage(6)">
+        one last surprise ♡
+      </button>
+
+      <button class="download-btn"
+              onclick="downloadContract()">
+        ↓ Download Our Contract ♡
+      </button>
+
+    </div>
+
+    <div id="contractBack" class="buttons">
+      <button class="secondary"
+              onclick="goToPage(4)">
+        back
+      </button>
+    </div>
+
+  </section>
+
+  <!-- PAGE 6 -->
+  <section id="page6" class="page">
+    <div class="content">
+
+      <div class="heart">💗</div>
+
+      <h1>It's Official!! ♡</h1>
+
+      <p>
+        More laughter, more memories,
+        more happiness and more beautiful
+        years together.
+      </p>
+
+      <h1>
+        Happy New Year,<br>
+        My Favorite Person!
+      </h1>
+
+      <p>
+        Whatever the future holds,
+        thank you for being someone
+        so precious to me. ♡
+      </p>
+
+      <p>
+        Here's to us, this year and
+        all the years to come.
+      </p>
+
+      <div class="buttons">
+        <button onclick="restart()">
+          read again ♡
         </button>
 
-    </section>
+        <button class="download-btn"
+                onclick="downloadContract()">
+          ↓ Download Our Contract ♡
+        </button>
+      </div>
 
+    </div>
+  </section>
 
-    <!-- Page 8: Celebration -->
+  <!-- PDF LIBRARY -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
-    <section class="page">
-
-        <div class="envelope">💗</div>
-
-        <h2>It's Official!! ♡</h2>
-
-        <p>
-            More laughter, more memories,
-            more happiness and more
-            beautiful years together.
-        </p>
-
-        <h2>
-            Happy New Year,
-            My Favorite Person!
-        </h2>
-
-        <p>
-            Whatever the future holds,
-            thank you for being someone
-            so precious to me. ♡
-        </p>
-
-        <p>
-            Here's to us, this year
-            and all the years to come.
-        </p>
-
-        <button onclick="next()">read again ♡</button>
-
-    </section>
-
-</main>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 
 </body>
 </html>
