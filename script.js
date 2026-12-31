@@ -2,8 +2,6 @@ let current = 0;
 
 const pages = document.querySelectorAll(".page");
 
-// Change pages
-
 function next() {
 
     pages[current].classList.remove("active");
@@ -19,7 +17,7 @@ function next() {
 }
 
 
-// Cute No button
+/* Cute No button */
 
 document.getElementById("no").onclick = function () {
 
@@ -29,11 +27,11 @@ document.getElementById("no").onclick = function () {
 };
 
 
-// Falling roses
+/* Falling roses */
 
 const roses = document.getElementById("roses");
 
-for (let i = 0; i < 18; i++) {
+for (let i = 0; i < 25; i++) {
 
     const rose = document.createElement("span");
 
@@ -45,19 +43,19 @@ for (let i = 0; i < 18; i++) {
         Math.random() * 100 + "%";
 
     rose.style.fontSize =
-        (15 + Math.random() * 20) + "px";
+        (18 + Math.random() * 20) + "px";
 
     rose.style.animationDuration =
-        (8 + Math.random() * 8) + "s";
+        (7 + Math.random() * 8) + "s";
 
     rose.style.animationDelay =
-        (-Math.random() * 16) + "s";
+        (-Math.random() * 15) + "s";
 
     roses.appendChild(rose);
 }
 
 
-// Upload personal couple picture
+/* Upload our picture */
 
 document.getElementById("photoInput")
     .addEventListener("change", function () {
@@ -75,15 +73,11 @@ document.getElementById("photoInput")
 
     const imageURL = URL.createObjectURL(file);
 
-    // Show separate personal photo booth
-
     document.getElementById("ourPhoto").src =
         imageURL;
 
     document.getElementById("ourPhotoBox")
         .style.display = "block";
-
-    // Show same picture on contract
 
     const contractPhoto =
         document.getElementById("contractPhoto");
@@ -94,7 +88,7 @@ document.getElementById("photoInput")
 });
 
 
-// Sign love contract
+/* Sign our forever contract */
 
 function sign() {
 
@@ -110,7 +104,7 @@ function sign() {
     if (!name || !agreed) {
 
         error.textContent =
-            "Please agree and sign first, my love ♡";
+            "Please agree to our little promise and sign first ♡";
 
         return;
     }
@@ -118,7 +112,8 @@ function sign() {
     error.textContent = "";
 
     document.getElementById("signed").textContent =
-        "Signed with love by " + name + " ♡";
+        "Signed with love and care by "
+        + name + " ♡";
 
     next();
 }
