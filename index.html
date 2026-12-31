@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>For My Love ♡</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>For My Favorite Person ♡</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -16,6 +18,7 @@
 <main id="app">
 
     <!-- Page 1 -->
+
     <section class="page active">
 
         <img class="cat"
@@ -23,9 +26,11 @@
              alt="Cute cat">
 
         <p>
-            hey! i made something for you
+            hey you!
             <br>
-            will you see it? ♡
+            i made something special for you ♡
+            <br>
+            will you see it?
         </p>
 
         <button onclick="next()">yes ♡</button>
@@ -36,15 +41,20 @@
 
 
     <!-- Page 2 -->
+
     <section class="page">
 
         <img class="cat"
              src="assets/flowers.jpg"
              alt="Flowers">
 
-        <h2>Happy New Year My Love!!</h2>
+        <h2>Happy New Year, My Favorite Person!!</h2>
 
-        <p>I love you ♡</p>
+        <p>
+            Out of all the beautiful things
+            this year gave me,
+            having you was my favorite. ♡
+        </p>
 
         <button onclick="next()">next ♡</button>
 
@@ -52,20 +62,14 @@
 
 
     <!-- Page 3 -->
+
     <section class="page">
 
-        <div class="photo">
-
-            <small>♡ PHOTO BOOTH ♡</small>
-
-            <img src="assets/couple.jpg"
-                 alt="Cute couple">
-
-            <b>I Love You</b>
-
-        </div>
+        <h2>Our Little Memory ♡</h2>
 
         <label class="upload">
+
+            <span>📸</span>
 
             Upload our picture ♡
 
@@ -78,12 +82,12 @@
         <div id="ourPhotoBox"
              class="photo personal-photo">
 
-            <small>♡ OUR MEMORIES ♡</small>
+            <small>♡ PHOTO BOOTH ♡</small>
 
             <img id="ourPhoto"
                  alt="Our picture">
 
-            <b>Us Forever ♡</b>
+            <b>Us, Always ♡</b>
 
         </div>
 
@@ -95,45 +99,69 @@
 
 
     <!-- Page 4 -->
+
     <section class="page letter">
 
-        <p>Dear My Love,</p>
+        <h2>To My Favorite Person, ♡</h2>
 
         <p>
-            Thank you for making every year
-            brighter and full of smiles.
-            You are my favorite person,
-            my safe place, and my happiest memory.
+            I don't know if you realize
+            how much you mean to me.
         </p>
 
         <p>
-            I hope we keep choosing each other,
-            growing together, and welcoming
-            every new year hand in hand.
+            Your presence makes ordinary
+            days feel special, difficult
+            moments feel lighter and happy
+            moments even more beautiful.
         </p>
 
-        <p>Forever and always, yours ♡</p>
+        <p>
+            Thank you for every conversation,
+            every laugh, every memory
+            and every little moment.
+        </p>
 
-        <button onclick="next()">continue ♡</button>
+        <p>
+            No matter where life takes us,
+            I hope we always remain a
+            beautiful part of each other's lives.
+        </p>
+
+        <p>
+            You are someone I will always
+            be grateful for. ♡
+        </p>
+
+        <button onclick="next()">
+            continue ♡
+        </button>
 
     </section>
 
 
     <!-- Page 5 -->
+
     <section class="page">
 
         <div class="envelope" onclick="next()">
             💌
         </div>
 
-        <p>tap the envelope to open</p>
+        <h2>One little promise...</h2>
+
+        <p>
+            Something I want us to
+            carry into every new year. ♡
+        </p>
 
         <button onclick="next()">open ♡</button>
 
     </section>
 
 
-    <!-- Page 6: Contract -->
+    <!-- Page 6 -->
+
     <section class="page letter contract">
 
         <img id="contractPhoto"
@@ -143,39 +171,63 @@
         <h2>Our Forever Contract ♡</h2>
 
         <p>
-            I promise to choose you, care for you,
-            and stand by you through every year
-            life brings us.
+            I promise to value you,
+            care for you and always
+            cherish the place you hold
+            in my life.
         </p>
 
         <p>
-            I want us to grow together,
-            make beautiful memories,
-            and welcome every new year
-            hand in hand.
+            I promise to stand beside you
+            through happiness and sadness,
+            through victories and difficult days.
         </p>
 
         <p>
-            I promise to be your partner,
-            your comfort, your happiness,
-            and to cherish the love we share.
+            I promise to listen when you
+            need someone, celebrate your
+            achievements and remind you
+            how important you are.
+        </p>
+
+        <p>
+            No matter how busy life gets,
+            how far apart we may be
+            or how much time passes,
+            I promise to keep making
+            time for you.
+        </p>
+
+        <p>
+            With every new year, I hope
+            we continue choosing to be
+            there for each other and
+            creating beautiful memories.
+        </p>
+
+        <p>
+            In 2027 and every year after,
+            may we always have each other
+            to count on. ♡
         </p>
 
         <label class="agreement">
 
             <input type="checkbox" id="agree">
 
-            I agree, with all my heart ♡
+            I promise to cherish you,
+            care for you and keep choosing
+            to be by your side. ♡
 
         </label>
 
         <input type="text"
                id="name"
-               placeholder="Sign your beautiful name"
+               placeholder="Sign your name here ♡"
                maxlength="60">
 
         <button onclick="sign()">
-            sign with love ♡
+            sign our forever contract ♡
         </button>
 
         <p id="error"></p>
@@ -184,26 +236,32 @@
 
 
     <!-- Page 7 -->
+
     <section class="page">
 
-        <div class="envelope">
-            💗
-        </div>
+        <div class="envelope">💗</div>
 
         <h2>It's Official!! ♡</h2>
 
         <p id="signed"></p>
 
         <p>
-            Here's to us, this year
-            and every year after.
+            More laughter, more memories,
+            more happiness and more
+            beautiful years together.
         </p>
 
-        <h2>Happy New Year, My Love!</h2>
+        <h2>Happy New Year, My Favorite Person!</h2>
 
         <p>
-            I love you more than words
-            could ever explain. ♡
+            Whatever the future holds,
+            thank you for being someone
+            so precious to me. ♡
+        </p>
+
+        <p>
+            Here's to us, this year
+            and all the years to come.
         </p>
 
         <button onclick="next()">read again ♡</button>
