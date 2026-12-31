@@ -5,7 +5,6 @@
 :root {
   --pink: #b72c67;
   --dark-pink: #922052;
-  --light-pink: #f9b4d0;
   --text: #8b3c59;
   --paper: #fff9fb;
 }
@@ -19,14 +18,18 @@ body {
 body {
   font-family: "Playfair Display", Georgia, serif;
   color: var(--text);
+
   background: radial-gradient(
     ellipse at center,
     #ffe5ef 0%,
     #f9bdd3 55%,
     #ef8db5 100%
   );
+
   background-attachment: fixed;
 }
+
+/* Pages */
 
 .page {
   display: none;
@@ -35,13 +38,13 @@ body {
   min-height: 100vh;
   padding: 35px 20px;
   text-align: center;
-  align-items: center;
-  justify-content: center;
 }
 
 .page.active {
   display: flex;
-  animation: appear 0.6s ease;
+  align-items: center;
+  justify-content: center;
+  animation: appear 0.5s ease;
 }
 
 @keyframes appear {
@@ -58,29 +61,29 @@ body {
 
 .content {
   width: 100%;
-  max-width: 390px;
+  max-width: 400px;
   margin: auto;
 }
 
 h1 {
   font-family: "Great Vibes", cursive;
-  color: var(--pink);
-  font-size: 40px;
   font-weight: normal;
-  line-height: 1.2;
+  font-size: 42px;
+  line-height: 1.25;
+  color: var(--pink);
   margin: 20px 0;
 }
 
 p {
   font-size: 15px;
-  line-height: 1.65;
-  margin: 8px 0;
+  line-height: 1.7;
+  margin: 10px 0;
 }
 
 .cute-image {
   display: block;
-  width: 145px;
-  height: 145px;
+  width: 150px;
+  height: 150px;
   object-fit: contain;
   margin: 0 auto 20px;
   border-radius: 15px;
@@ -90,6 +93,8 @@ p {
   width: 110px;
   height: 110px;
 }
+
+/* Buttons */
 
 .buttons {
   display: flex;
@@ -103,29 +108,33 @@ p {
 button,
 .button {
   display: inline-block;
-  border: 0;
+  padding: 11px 23px;
+  border: none;
   border-radius: 30px;
   background: var(--pink);
   color: white;
-  padding: 11px 22px;
   font-family: inherit;
   font-size: 13px;
   font-weight: 600;
-  cursor: pointer;
   text-decoration: none;
-  box-shadow: 0 4px 10px #b72c6740;
-  transition: transform 0.2s, background 0.2s;
+  cursor: pointer;
+  box-shadow: 0 4px 12px #b72c6740;
+  transition: background 0.2s, transform 0.2s;
 }
 
 button:hover,
 .button:hover {
   background: var(--dark-pink);
-  transform: scale(1.06);
+  transform: scale(1.05);
 }
 
-button:active,
-.button:active {
+button:active {
   transform: scale(0.96);
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: wait;
 }
 
 .secondary {
@@ -141,33 +150,32 @@ button:active,
 #roses {
   position: fixed;
   inset: 0;
-  pointer-events: none;
   overflow: hidden;
+  pointer-events: none;
   z-index: 1;
 }
 
 .rose {
   position: absolute;
   top: -40px;
-  font-size: 15px;
   opacity: 0.75;
-  animation: fall linear forwards;
+  animation: falling linear forwards;
 }
 
-@keyframes fall {
+@keyframes falling {
   from {
     transform: translateY(-40px) rotate(0deg);
   }
 
   to {
-    transform: translateY(110vh) rotate(300deg);
+    transform: translateY(110vh) rotate(360deg);
   }
 }
 
 /* Photo booth */
 
 .photo-booth {
-  width: min(290px, 85vw);
+  width: min(300px, 85vw);
   margin: 25px auto;
   padding: 12px 12px 20px;
   background: white;
@@ -176,27 +184,29 @@ button:active,
   box-shadow: 0 8px 22px #a62c5a50;
 }
 
-#preview,
-#photoPlaceholder {
-  display: block;
+.photo-area {
   width: 100%;
-  height: 240px;
+  height: 250px;
   background: #fff0f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 #preview {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 
-#preview[hidden] {
-  display: none;
+#photoPlaceholder {
+  color: var(--pink);
+  text-align: center;
+  padding: 10px;
 }
 
-#photoPlaceholder {
-  display: grid;
-  place-content: center;
-  color: var(--pink);
-  font-size: 35px;
+#photoPlaceholder span {
+  font-size: 45px;
 }
 
 #photoPlaceholder p {
@@ -204,30 +214,30 @@ button:active,
 }
 
 .photo-caption {
-  margin-top: 14px;
+  margin-top: 15px;
+  color: var(--pink);
   font-size: 13px;
   font-weight: bold;
   letter-spacing: 3px;
-  color: var(--pink);
 }
 
 .small-text {
+  margin-top: 16px;
   font-size: 12px;
-  margin-top: 15px;
 }
 
 /* Contract */
 
 .contract-page {
   flex-direction: column;
-  padding: 25px 12px;
+  padding: 30px 12px;
 }
 
 .contract {
   width: 100%;
   max-width: 480px;
-  margin: auto;
-  padding: 30px 25px;
+  margin: 0 auto;
+  padding: 32px 25px;
   background: var(--paper);
   border: 3px double #d87da4;
   box-shadow: 0 8px 25px #a62c5a40;
@@ -244,25 +254,26 @@ button:active,
 
 .contract-title {
   flex: 1;
+  min-width: 0;
   text-align: center;
 }
 
 .contract-title h1 {
-  font-size: 37px;
+  font-size: 38px;
   margin: 8px 0;
 }
 
 .contract-title small,
 .signature-area small {
-  color: #c45d88;
   font-size: 8px;
+  color: #c45d88;
   letter-spacing: 2px;
 }
 
 .contract-photo {
-  flex: 0 0 105px;
   width: 105px;
   height: 125px;
+  flex-shrink: 0;
   padding: 5px;
   background: white;
   box-shadow: 0 3px 8px #a62c5a50;
@@ -270,17 +281,12 @@ button:active,
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
 }
 
 .contract-photo img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-
-.contract-photo img[hidden] {
-  display: none;
 }
 
 #contractPlaceholder {
@@ -306,10 +312,12 @@ button:active,
 }
 
 .final-promise {
-  font-style: italic;
   font-weight: bold;
+  font-style: italic;
   color: var(--pink);
 }
+
+/* Signature */
 
 .sign-form {
   text-align: center;
@@ -317,7 +325,7 @@ button:active,
 
 #nameInput {
   display: block;
-  width: min(100%, 260px);
+  width: min(100%, 270px);
   margin: 15px auto;
   padding: 12px;
   border: 1px solid #e39bb8;
@@ -335,21 +343,21 @@ button:active,
 
 .signature-area {
   text-align: center;
-  padding: 12px 0;
+  padding: 15px 0;
 }
 
 .signature {
   font-family: "Great Vibes", cursive;
+  font-size: 45px;
   color: var(--pink);
-  font-size: 42px;
-  margin: 12px 0 0;
+  margin-top: 15px;
   overflow-wrap: anywhere;
 }
 
 .signature-line {
   width: 80%;
   height: 1px;
-  margin: 5px auto 10px;
+  margin: 8px auto 12px;
   background: var(--pink);
 }
 
@@ -363,12 +371,14 @@ button:active,
 }
 
 .download-btn {
-  background: #922052;
-  border: 1px solid #fff;
+  background: var(--dark-pink);
+  border: 1px solid white;
 }
 
+/* Final celebration */
+
 .heart {
-  font-size: 60px;
+  font-size: 65px;
   animation: heartbeat 1.2s infinite;
 }
 
@@ -382,40 +392,91 @@ button:active,
   }
 }
 
+/* Hidden elements */
+
 [hidden] {
   display: none !important;
 }
 
+/* PDF copy */
+
+.pdf-mode {
+  width: 180mm;
+  max-width: none;
+  margin: 0;
+  border: 2px solid #d87da4;
+  box-shadow: none;
+}
+
+.pdf-mode .sign-form {
+  display: none !important;
+}
+
+/* Mobile */
+
 @media (max-width: 480px) {
+
   .contract {
-    padding: 22px 15px;
+    padding: 24px 16px;
   }
 
   .contract-photo {
-    flex-basis: 80px;
     width: 80px;
-    height: 100px;
+    height: 105px;
   }
 
   .contract-title h1 {
-    font-size: 30px;
+    font-size: 31px;
   }
 
   .contract p {
     font-size: 13px;
   }
+
+  h1 {
+    font-size: 36px;
+  }
+
 }
 
-/* Clean PDF layout */
+/* Print fallback */
 
-.pdf-mode {
-  width: 180mm !important;
-  max-width: none !important;
-  margin: 0 !important;
-  box-shadow: none !important;
-  border: 2px solid #d87da4 !important;
-}
+@media print {
 
-.pdf-mode .sign-form {
-  display: none !important;
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    background: white;
+  }
+
+  body > * {
+    display: none !important;
+  }
+
+  body > #page5 {
+    display: block !important;
+    padding: 0;
+    min-height: auto;
+  }
+
+  #contract {
+    display: block !important;
+    width: 100%;
+    max-width: none;
+    box-shadow: none;
+  }
+
+  #contractActions,
+  #contractBack,
+  #signForm {
+    display: none !important;
+  }
+
+  #signatureArea {
+    display: block !important;
+  }
+
 }
