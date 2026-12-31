@@ -1,46 +1,522 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <!-- Fonts, title and CSS connection -->
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Our Forever ♡</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,600&display=swap"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
 
   <div id="roses"></div>
 
-  <!-- PAGE 1 -->
+  <!-- PAGE 1: OPENING -->
+
   <section id="page1" class="page active">
-    ...
+
+    <div class="content">
+
+      <img src="assets/cat.jpg"
+           class="cute-image"
+           alt="Cute cat">
+
+      <p>hey you!</p>
+
+      <p>i made something special for you ♡</p>
+
+      <p>will you see it?</p>
+
+      <div class="buttons">
+
+        <button onclick="goToPage(2)">
+          yes ♡
+        </button>
+
+        <button id="noButton">
+          no
+        </button>
+
+      </div>
+
+    </div>
+
   </section>
 
-  <!-- PAGE 2 -->
+
+  <!-- PAGE 2: INTRODUCTION -->
+
   <section id="page2" class="page">
-    ...
+
+    <div class="content">
+
+      <img src="assets/flowers.jpg"
+           class="cute-image"
+           alt="Flowers">
+
+      <h1>Before We Begin ♡</h1>
+
+      <p>
+        Some people make life a little brighter,
+      </p>
+
+      <p>
+        a little warmer, and a lot more beautiful.
+      </p>
+
+      <p>
+        You are someone I never want
+        to take for granted.
+      </p>
+
+      <p>
+        Before we enter another year,
+        I made something straight
+        from my heart.
+      </p>
+
+      <div class="buttons">
+
+        <button onclick="goToPage(3)">
+          continue ♡
+        </button>
+
+        <button class="secondary"
+                onclick="goToPage(1)">
+          back
+        </button>
+
+      </div>
+
+    </div>
+
   </section>
 
-  <!-- PAGE 3 -->
+
+  <!-- PAGE 3: PHOTO BOOTH -->
+
   <section id="page3" class="page">
-    ...
+
+    <div class="content">
+
+      <h1>Our Little Photo Booth ♡</h1>
+
+      <p>Let's make a little memory.</p>
+
+      <div class="photo-booth">
+
+        <img id="preview"
+             alt="Your uploaded picture"
+             hidden>
+
+        <div id="photoPlaceholder">
+
+          ♡
+
+          <p>
+            Our beautiful memory goes here
+          </p>
+
+        </div>
+
+        <div class="photo-caption">
+
+          PHOTO BOOTH ♡
+
+        </div>
+
+      </div>
+
+      <label for="photoInput" class="button">
+
+        upload our picture ♡
+
+      </label>
+
+      <input type="file"
+             id="photoInput"
+             accept="image/*"
+             hidden>
+
+      <p class="small-text">
+
+        Choose a picture that you would love
+        to keep in our forever contract.
+
+      </p>
+
+      <div class="buttons">
+
+        <button onclick="goToPage(4)">
+          continue ♡
+        </button>
+
+        <button class="secondary"
+                onclick="goToPage(2)">
+          back
+        </button>
+
+      </div>
+
+    </div>
+
   </section>
 
-  <!-- PAGE 4 -->
+
+  <!-- PAGE 4: LITTLE PROMISE -->
+
   <section id="page4" class="page">
-    ...
+
+    <div class="content">
+
+      <img src="assets/cat.jpg"
+           class="cute-image small-image"
+           alt="Cute cat">
+
+      <h1>One Little Promise ♡</h1>
+
+      <p>
+        No matter where life takes us,
+        I hope we always find reasons
+        to smile together.
+      </p>
+
+      <p>
+        More laughter, more memories,
+        more late-night conversations
+        and more beautiful moments.
+      </p>
+
+      <p>
+        I hope we continue choosing each other
+        through every chapter of life.
+      </p>
+
+      <p>
+        And now, something official
+        from the bottom of my heart...
+      </p>
+
+      <div class="buttons">
+
+        <button onclick="goToPage(5)">
+          open the contract ♡
+        </button>
+
+        <button class="secondary"
+                onclick="goToPage(3)">
+          back
+        </button>
+
+      </div>
+
+    </div>
+
   </section>
 
-  <!-- PAGE 5 -->
-  <!-- Your complete romantic contract goes here -->
 
-  <!-- PAGE 6 -->
+  <!-- PAGE 5: OUR FOREVER CONTRACT -->
+
+  <section id="page5" class="page contract-page">
+
+    <article id="contract" class="contract">
+
+      <div class="contract-header">
+
+        <div class="contract-photo">
+
+          <img id="contractPhoto"
+               alt="Our beautiful memory"
+               hidden>
+
+          <span id="contractPlaceholder">
+            ♡
+          </span>
+
+        </div>
+
+        <div class="contract-title">
+
+          <small>
+            WITH ALL MY HEART ♡
+          </small>
+
+          <h1>
+            Our Forever<br>
+            Contract ♡
+          </h1>
+
+        </div>
+
+      </div>
+
+      <hr>
+
+      <p>
+
+        I, <strong class="name-display">________</strong>,
+        with all my heart, choose you as my forever
+        person and my partner through this beautiful
+        journey of life.
+
+      </p>
+
+      <p>
+
+        I promise to love you not only in our happiest
+        moments, but also on the difficult days,
+        when love requires patience, understanding,
+        forgiveness and a little extra care.
+
+      </p>
+
+      <p>
+
+        I promise to stand beside you through every
+        season of life, hold your hand through
+        uncertainty and celebrate every achievement
+        as if it were my own.
+
+      </p>
+
+      <p>
+
+        I promise to listen when you need to be heard,
+        comfort you when your heart feels heavy
+        and remind you how deeply loved and
+        appreciated you are.
+
+      </p>
+
+      <p>
+
+        I promise to respect your feelings, value
+        your thoughts, support your dreams and
+        grow alongside you as we become better
+        versions of ourselves.
+
+      </p>
+
+      <p>
+
+        No matter how much time passes, how far life
+        takes us or how many challenges come our way,
+        I will keep choosing you, our love and the
+        beautiful future we dream of building together.
+
+      </p>
+
+      <p>
+
+        I promise to fill our journey with laughter,
+        loyalty, honesty, affection and countless
+        little moments that make an ordinary life
+        feel extraordinary.
+
+      </p>
+
+      <p>
+
+        I look forward to sharing our dreams,
+        building our home, exploring the world
+        together and finding happiness in the
+        simplest moments of everyday life.
+
+      </p>
+
+      <p>
+
+        I promise that even when we disagree,
+        I will choose communication over silence,
+        understanding over pride and our love
+        over the need to be right.
+
+      </p>
+
+      <p>
+
+        As we enter 2027 and every year that follows,
+        I hope our love continues to grow stronger,
+        our memories become more precious and our
+        hearts remain connected through every chapter.
+
+      </p>
+
+      <p class="final-promise">
+
+        Today, tomorrow and for all the years to come,
+        my heart chooses you. You will always be
+        my favorite person, my safest place, my
+        greatest blessing and the love I hope to
+        grow old with. ♡
+
+      </p>
+
+      <hr>
+
+      <div id="signForm" class="sign-form">
+
+        <p>
+          Seal this promise with your love ♡
+        </p>
+
+        <input id="nameInput"
+               type="text"
+               placeholder="Enter your beautiful name">
+
+        <button onclick="signContract()">
+
+          sign with all my heart ♡
+
+        </button>
+
+      </div>
+
+      <div id="signatureArea"
+           class="signature-area"
+           hidden>
+
+        <small>
+
+          FOREVER YOURS,
+          WITH ALL MY HEART ♡
+
+        </small>
+
+        <div id="signature"
+             class="signature">
+        </div>
+
+        <div class="signature-line"></div>
+
+        <strong class="name-display"></strong>
+
+        <p id="signDate"></p>
+
+      </div>
+
+    </article>
+
+    <div id="contractActions"
+         class="buttons contract-actions"
+         hidden>
+
+      <button onclick="goToPage(6)">
+
+        one last surprise ♡
+
+      </button>
+
+      <button class="download-btn"
+              onclick="downloadContract()">
+
+        ↓ Download Our Forever Contract ♡
+
+      </button>
+
+    </div>
+
+    <div id="contractBack" class="buttons">
+
+      <button class="secondary"
+              onclick="goToPage(4)">
+
+        back
+
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- PAGE 6: FINAL SURPRISE -->
+
   <section id="page6" class="page">
-    ...
+
+    <div class="content">
+
+      <div class="heart">
+
+        💗
+
+      </div>
+
+      <h1>
+
+        It's Official!! ♡
+
+      </h1>
+
+      <p>
+
+        More laughter, more memories,
+        more happiness and more beautiful
+        years together.
+
+      </p>
+
+      <h1>
+
+        Happy New Year,<br>
+        My Favorite Person!
+
+      </h1>
+
+      <p>
+
+        Whatever the future holds,
+        thank you for being someone
+        so precious to me. ♡
+
+      </p>
+
+      <p>
+
+        Here's to our forever,
+        our future together and a love
+        that grows stronger with
+        every passing year.
+
+      </p>
+
+      <div class="buttons">
+
+        <button onclick="restart()">
+
+          read again ♡
+
+        </button>
+
+        <button class="download-btn"
+                onclick="downloadContract()">
+
+          ↓ Download Our Forever Contract ♡
+
+        </button>
+
+      </div>
+
+    </div>
+
   </section>
+
+
+  <!-- PDF LIBRARY -->
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
-  <script src="script.js"></script>
+  <!-- WEBSITE JAVASCRIPT -->
+
+  <script src="./script.js"></script>
 
 </body>
 </html>
