@@ -1,517 +1,421 @@
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:wght@500;700&family=Great+Vibes&display=swap');
-
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+:root {
+  --pink: #b72c67;
+  --dark-pink: #922052;
+  --light-pink: #f9b4d0;
+  --text: #8b3c59;
+  --paper: #fff9fb;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
 }
 
 body {
-    margin: 0;
-    min-height: 100vh;
-
-    display: grid;
-    place-items: center;
-
-    background: radial-gradient(
-        ellipse at center,
-        #fff0f6 0%,
-        #f7bad2 55%,
-        #ed8eb7 100%
-    );
-
-    color: #812348;
-
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 18px;
-
-    text-align: center;
-    padding: 20px;
-    overflow-x: hidden;
-}
-
-main {
-    position: relative;
-    z-index: 2;
-
-    width: min(100%, 480px);
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--text);
+  background: radial-gradient(
+    ellipse at center,
+    #ffe5ef 0%,
+    #f9bdd3 55%,
+    #ef8db5 100%
+  );
+  background-attachment: fixed;
 }
 
 .page {
-    display: none;
-    padding: 30px 18px;
+  display: none;
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  padding: 35px 20px;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
 }
 
 .page.active {
-    display: block;
-    animation: fade 0.6s ease;
+  display: flex;
+  animation: appear 0.6s ease;
 }
 
-@keyframes fade {
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-h2 {
-    font-family: 'Dancing Script', cursive;
+.content {
+  width: 100%;
+  max-width: 390px;
+  margin: auto;
+}
 
-    font-size: clamp(30px, 6vw, 43px);
-    line-height: 1.3;
-
-    color: #a51650;
-
-    margin: 25px 0;
+h1 {
+  font-family: "Great Vibes", cursive;
+  color: var(--pink);
+  font-size: 40px;
+  font-weight: normal;
+  line-height: 1.2;
+  margin: 20px 0;
 }
 
 p {
-    font-size: 19px;
-    line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 8px 0;
 }
 
-button {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 17px;
-
-    color: white;
-    background: #b52c64;
-
-    border: 1px solid #9b174e;
-    border-radius: 30px;
-
-    padding: 12px 25px;
-    margin: 12px 5px;
-
-    cursor: pointer;
-    transition: 0.3s;
-
-    box-shadow: 0 4px 12px #a5165030;
+.cute-image {
+  display: block;
+  width: 145px;
+  height: 145px;
+  object-fit: contain;
+  margin: 0 auto 20px;
+  border-radius: 15px;
 }
 
-button:hover {
-    background: #8f1649;
-    transform: scale(1.08);
+.small-image {
+  width: 110px;
+  height: 110px;
 }
 
-button:active {
-    transform: scale(0.95);
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
 }
 
-/* Original cute pictures */
-
-.cat {
-    width: 170px;
-    max-width: 75%;
-
-    mix-blend-mode: multiply;
+button,
+.button {
+  display: inline-block;
+  border: 0;
+  border-radius: 30px;
+  background: var(--pink);
+  color: white;
+  padding: 11px 22px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 10px #b72c6740;
+  transition: transform 0.2s, background 0.2s;
 }
 
-/* Photo booth */
-
-.photo {
-    background: #fffafa;
-
-    padding: 18px 15px;
-
-    width: min(85%, 300px);
-
-    margin: 25px auto;
-
-    box-shadow: 0 8px 25px #a5165040;
-
-    transform: rotate(-3deg);
-
-    color: #9c2355;
-
-    transition: 0.3s;
+button:hover,
+.button:hover {
+  background: var(--dark-pink);
+  transform: scale(1.06);
 }
 
-.photo:hover {
-    transform: rotate(0deg) scale(1.03);
+button:active,
+.button:active {
+  transform: scale(0.96);
 }
 
-.photo img {
-    width: 100%;
-    max-height: 350px;
-
-    display: block;
-    object-fit: cover;
-
-    margin: 15px 0;
+.secondary {
+  background: #d77da2;
 }
 
-.photo small {
-    font-size: 15px;
-    letter-spacing: 2px;
-}
-
-.photo b {
-    font-family: 'Dancing Script', cursive;
-    font-size: 27px;
-}
-
-.personal-photo {
-    display: none;
-}
-
-/* Upload area */
-
-.upload {
-    display: block;
-
-    width: min(100%, 300px);
-
-    margin: 25px auto;
-
-    padding: 25px 15px;
-
-    background: #fbd2e3;
-
-    border: 2px dashed #b52c64;
-    border-radius: 18px;
-
-    color: #8f1649;
-
-    cursor: pointer;
-}
-
-.upload span {
-    display: block;
-    font-size: 35px;
-    margin-bottom: 10px;
-}
-
-.upload input {
-    display: block;
-
-    width: 100%;
-    max-width: 220px;
-
-    margin: 15px auto 0;
-
-    font-size: 12px;
-}
-
-/* Letters and contract */
-
-.letter {
-    background: #fff0f6;
-
-    border: 2px solid #db739d;
-    border-radius: 15px;
-
-    padding: 30px 25px;
-
-    text-align: left;
-
-    box-shadow: 0 10px 30px #a5165030;
-}
-
-.letter h2 {
-    text-align: center;
-}
-
-/* Contract form picture */
-
-.contract-photo {
-    display: none;
-
-    float: right;
-
-    width: 100px;
-    height: 100px;
-
-    object-fit: cover;
-
-    border: 4px solid white;
-    border-radius: 5px;
-
-    box-shadow: 0 3px 12px #a5165050;
-
-    margin: 0 0 12px 12px;
-
-    transform: rotate(5deg);
-}
-
-/* Final signed contract */
-
-.signed-contract {
-    background: #fff7f9;
-
-    border: 2px solid #c74b79;
-    border-radius: 8px;
-
-    padding: 28px 24px;
-
-    box-shadow:
-        0 0 0 6px #f8c8da,
-        0 15px 35px #92204a40;
-}
-
-.contract-header {
-    display: flex;
-
-    align-items: flex-start;
-    justify-content: space-between;
-
-    gap: 12px;
-}
-
-.contract-header > div {
-    flex: 1;
-}
-
-.contract-header h2 {
-    margin: 10px 0;
-}
-
-.contract-header small {
-    color: #b52c64;
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.final-photo {
-    display: none;
-
-    width: 100px;
-    height: 115px;
-
-    flex-shrink: 0;
-
-    object-fit: cover;
-
-    border: 5px solid white;
-
-    box-shadow: 0 4px 12px #a5165050;
-
-    transform: rotate(5deg);
-}
-
-.contract-divider {
-    height: 1px;
-
-    margin: 22px 0;
-
-    background: linear-gradient(
-        to right,
-        transparent,
-        #c74b79,
-        transparent
-    );
-}
-
-.signed-contract p {
-    font-size: 16px;
-    line-height: 1.8;
-}
-
-.final-promise {
-    font-style: italic;
-    font-weight: bold;
-
-    color: #a51650;
-}
-
-#admitName {
-    color: #a51650;
-}
-
-/* Handwritten signature */
-
-.signature-area {
-    margin: 30px 0 20px;
-
-    text-align: center;
-}
-
-.signature-area small {
-    color: #b52c64;
-
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.signature {
-    font-family: 'Great Vibes', cursive;
-
-    font-size: clamp(42px, 10vw, 65px);
-
-    color: #a51650;
-
-    overflow-wrap: anywhere;
-
-    margin: 15px 0 0;
-}
-
-.signature-line {
-    width: 85%;
-
-    height: 1px;
-
-    margin: 0 auto 10px;
-
-    background: #b52c64;
-}
-
-#printedName {
-    font-size: 16px;
-}
-
-#signedDate {
-    font-size: 13px;
-
-    color: #a51650;
-}
-
-/* Envelope */
-
-.envelope {
-    font-size: 85px;
-
-    cursor: pointer;
-
-    text-align: center;
-
-    animation: heartbeat 1.5s infinite;
-}
-
-@keyframes heartbeat {
-
-    0%, 100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.12);
-    }
-}
-
-/* Agreement */
-
-.agreement {
-    display: block;
-
-    font-weight: bold;
-
-    margin: 25px 0;
-
-    line-height: 1.6;
-}
-
-input[type="checkbox"] {
-    accent-color: #b52c64;
-
-    width: 18px;
-    height: 18px;
-}
-
-input[type="text"] {
-    width: 100%;
-
-    padding: 14px;
-
-    border: 1px solid #d96c98;
-    border-radius: 10px;
-
-    background: white;
-
-    color: #852345;
-
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 16px;
-}
-
-#error {
-    color: #c2164f;
-    font-size: 15px;
+#noButton {
+  position: relative;
 }
 
 /* Falling roses */
 
 #roses {
-    position: fixed;
-    inset: 0;
-
-    pointer-events: none;
-    overflow: hidden;
-
-    z-index: 1;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
 }
 
 .rose {
-    position: absolute;
-
-    top: -50px;
-
-    opacity: 0.85;
-
-    animation-name: fall;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
+  position: absolute;
+  top: -40px;
+  font-size: 15px;
+  opacity: 0.75;
+  animation: fall linear forwards;
 }
 
 @keyframes fall {
+  from {
+    transform: translateY(-40px) rotate(0deg);
+  }
 
-    0% {
-        transform: translateY(0)
-                   translateX(0)
-                   rotate(0deg);
-    }
-
-    50% {
-        transform: translateY(55vh)
-                   translateX(35px)
-                   rotate(180deg);
-    }
-
-    100% {
-        transform: translateY(115vh)
-                   translateX(-25px)
-                   rotate(360deg);
-    }
+  to {
+    transform: translateY(110vh) rotate(300deg);
+  }
 }
 
-/* Mobile view */
+/* Photo booth */
 
-@media (max-width: 450px) {
-
-    body {
-        padding: 15px;
-    }
-
-    .letter {
-        padding: 20px 16px;
-    }
-
-    .contract-photo {
-        width: 75px;
-        height: 75px;
-    }
-
-    .final-photo {
-        width: 75px;
-        height: 90px;
-    }
-
-    p {
-        font-size: 17px;
-    }
-
-    .envelope {
-        font-size: 70px;
-    }
+.photo-booth {
+  width: min(290px, 85vw);
+  margin: 25px auto;
+  padding: 12px 12px 20px;
+  background: white;
+  border-radius: 5px;
+  transform: rotate(-3deg);
+  box-shadow: 0 8px 22px #a62c5a50;
 }
 
-@media (prefers-reduced-motion: reduce) {
+#preview,
+#photoPlaceholder {
+  display: block;
+  width: 100%;
+  height: 240px;
+  background: #fff0f5;
+}
 
-    .rose,
-    .envelope {
-        animation: none;
-    }
+#preview {
+  object-fit: contain;
+}
+
+#preview[hidden] {
+  display: none;
+}
+
+#photoPlaceholder {
+  display: grid;
+  place-content: center;
+  color: var(--pink);
+  font-size: 35px;
+}
+
+#photoPlaceholder p {
+  font-size: 13px;
+}
+
+.photo-caption {
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: var(--pink);
+}
+
+.small-text {
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+/* Contract */
+
+.contract-page {
+  flex-direction: column;
+  padding: 25px 12px;
+}
+
+.contract {
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+  padding: 30px 25px;
+  background: var(--paper);
+  border: 3px double #d87da4;
+  box-shadow: 0 8px 25px #a62c5a40;
+  text-align: left;
+  color: var(--text);
+}
+
+.contract-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.contract-title {
+  flex: 1;
+  text-align: center;
+}
+
+.contract-title h1 {
+  font-size: 37px;
+  margin: 8px 0;
+}
+
+.contract-title small,
+.signature-area small {
+  color: #c45d88;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.contract-photo {
+  flex: 0 0 105px;
+  width: 105px;
+  height: 125px;
+  padding: 5px;
+  background: white;
+  box-shadow: 0 3px 8px #a62c5a50;
+  transform: rotate(-7deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.contract-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.contract-photo img[hidden] {
+  display: none;
+}
+
+#contractPlaceholder {
+  font-size: 35px;
+  color: var(--pink);
+}
+
+.contract hr {
+  border: 0;
+  border-top: 1px solid #efccda;
+  margin: 22px 0;
+}
+
+.contract p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 13px 0;
+}
+
+.name-display {
+  color: var(--pink);
+  overflow-wrap: anywhere;
+}
+
+.final-promise {
+  font-style: italic;
+  font-weight: bold;
+  color: var(--pink);
+}
+
+.sign-form {
+  text-align: center;
+}
+
+#nameInput {
+  display: block;
+  width: min(100%, 260px);
+  margin: 15px auto;
+  padding: 12px;
+  border: 1px solid #e39bb8;
+  border-radius: 8px;
+  background: white;
+  color: var(--pink);
+  font-family: inherit;
+  text-align: center;
+  font-size: 15px;
+}
+
+#nameInput:focus {
+  outline: 2px solid #efb0ca;
+}
+
+.signature-area {
+  text-align: center;
+  padding: 12px 0;
+}
+
+.signature {
+  font-family: "Great Vibes", cursive;
+  color: var(--pink);
+  font-size: 42px;
+  margin: 12px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.signature-line {
+  width: 80%;
+  height: 1px;
+  margin: 5px auto 10px;
+  background: var(--pink);
+}
+
+.signature-area p {
+  font-size: 12px;
+}
+
+.contract-actions {
+  flex-direction: column;
+  margin: 20px auto;
+}
+
+.download-btn {
+  background: #922052;
+  border: 1px solid #fff;
+}
+
+.heart {
+  font-size: 60px;
+  animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 480px) {
+  .contract {
+    padding: 22px 15px;
+  }
+
+  .contract-photo {
+    flex-basis: 80px;
+    width: 80px;
+    height: 100px;
+  }
+
+  .contract-title h1 {
+    font-size: 30px;
+  }
+
+  .contract p {
+    font-size: 13px;
+  }
+}
+
+/* Clean PDF layout */
+
+.pdf-mode {
+  width: 180mm !important;
+  max-width: none !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  border: 2px solid #d87da4 !important;
+}
+
+.pdf-mode .sign-form {
+  display: none !important;
 }
