@@ -1,31 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
   <title>Our Forever ♡</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
 
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,600&display=swap"
         rel="stylesheet">
 
   <link rel="stylesheet" href="./style.css">
+
 </head>
 
 <body>
 
-  <div id="roses"></div>
+  <div id="roses" aria-hidden="true"></div>
 
-  <!-- PAGE 1: OPENING -->
+
+  <!-- PAGE 1 -->
 
   <section id="page1" class="page active">
 
     <div class="content">
 
-      <img src="assets/cat.jpg"
+      <img src="./assets/cat.jpg"
            class="cute-image"
            alt="Cute cat">
 
@@ -37,11 +46,13 @@
 
       <div class="buttons">
 
-        <button onclick="goToPage(2)">
+        <button type="button"
+                onclick="goToPage(2)">
           yes ♡
         </button>
 
-        <button id="noButton">
+        <button type="button"
+                id="noButton">
           no
         </button>
 
@@ -52,13 +63,13 @@
   </section>
 
 
-  <!-- PAGE 2: INTRODUCTION -->
+  <!-- PAGE 2 -->
 
   <section id="page2" class="page">
 
     <div class="content">
 
-      <img src="assets/flowers.jpg"
+      <img src="./assets/flowers.jpg"
            class="cute-image"
            alt="Flowers">
 
@@ -85,11 +96,13 @@
 
       <div class="buttons">
 
-        <button onclick="goToPage(3)">
+        <button type="button"
+                onclick="goToPage(3)">
           continue ♡
         </button>
 
-        <button class="secondary"
+        <button type="button"
+                class="secondary"
                 onclick="goToPage(1)">
           back
         </button>
@@ -113,29 +126,32 @@
 
       <div class="photo-booth">
 
-        <img id="preview"
-             alt="Your uploaded picture"
-             hidden>
+        <div class="photo-area">
 
-        <div id="photoPlaceholder">
+          <img id="preview"
+               alt="Your uploaded picture"
+               hidden>
 
-          ♡
+          <div id="photoPlaceholder">
 
-          <p>
-            Our beautiful memory goes here
-          </p>
+            <span>♡</span>
+
+            <p>
+              Our beautiful memory goes here
+            </p>
+
+          </div>
 
         </div>
 
         <div class="photo-caption">
-
           PHOTO BOOTH ♡
-
         </div>
 
       </div>
 
-      <label for="photoInput" class="button">
+      <label for="photoInput"
+             class="button">
 
         upload our picture ♡
 
@@ -155,13 +171,19 @@
 
       <div class="buttons">
 
-        <button onclick="goToPage(4)">
+        <button type="button"
+                onclick="goToPage(4)">
+
           continue ♡
+
         </button>
 
-        <button class="secondary"
+        <button type="button"
+                class="secondary"
                 onclick="goToPage(2)">
+
           back
+
         </button>
 
       </div>
@@ -171,13 +193,13 @@
   </section>
 
 
-  <!-- PAGE 4: LITTLE PROMISE -->
+  <!-- PAGE 4 -->
 
   <section id="page4" class="page">
 
     <div class="content">
 
-      <img src="assets/cat.jpg"
+      <img src="./assets/cat.jpg"
            class="cute-image small-image"
            alt="Cute cat">
 
@@ -207,13 +229,19 @@
 
       <div class="buttons">
 
-        <button onclick="goToPage(5)">
+        <button type="button"
+                onclick="goToPage(5)">
+
           open the contract ♡
+
         </button>
 
-        <button class="secondary"
+        <button type="button"
+                class="secondary"
                 onclick="goToPage(3)">
+
           back
+
         </button>
 
       </div>
@@ -223,11 +251,13 @@
   </section>
 
 
-  <!-- PAGE 5: OUR FOREVER CONTRACT -->
+  <!-- PAGE 5: FOREVER CONTRACT -->
 
-  <section id="page5" class="page contract-page">
+  <section id="page5"
+           class="page contract-page">
 
-    <article id="contract" class="contract">
+    <article id="contract"
+             class="contract">
 
       <div class="contract-header">
 
@@ -262,7 +292,10 @@
 
       <p>
 
-        I, <strong class="name-display">________</strong>,
+        I, <strong class="name-display">
+          ________
+        </strong>,
+
         with all my heart, choose you as my forever
         person and my partner through this beautiful
         journey of life.
@@ -362,17 +395,21 @@
 
       <hr>
 
-      <div id="signForm" class="sign-form">
+      <div id="signForm"
+           class="sign-form">
 
         <p>
           Seal this promise with your love ♡
         </p>
 
-        <input id="nameInput"
-               type="text"
+        <input type="text"
+               id="nameInput"
+               maxlength="60"
+               autocomplete="name"
                placeholder="Enter your beautiful name">
 
-        <button onclick="signContract()">
+        <button type="button"
+                onclick="signContract()">
 
           sign with all my heart ♡
 
@@ -385,10 +422,7 @@
            hidden>
 
         <small>
-
-          FOREVER YOURS,
-          WITH ALL MY HEART ♡
-
+          FOREVER YOURS, WITH ALL MY HEART ♡
         </small>
 
         <div id="signature"
@@ -409,13 +443,15 @@
          class="buttons contract-actions"
          hidden>
 
-      <button onclick="goToPage(6)">
+      <button type="button"
+              onclick="goToPage(6)">
 
         one last surprise ♡
 
       </button>
 
-      <button class="download-btn"
+      <button type="button"
+              class="download-btn"
               onclick="downloadContract()">
 
         ↓ Download Our Forever Contract ♡
@@ -424,9 +460,11 @@
 
     </div>
 
-    <div id="contractBack" class="buttons">
+    <div id="contractBack"
+         class="buttons">
 
-      <button class="secondary"
+      <button type="button"
+              class="secondary"
               onclick="goToPage(4)">
 
         back
@@ -444,17 +482,9 @@
 
     <div class="content">
 
-      <div class="heart">
+      <div class="heart">💗</div>
 
-        💗
-
-      </div>
-
-      <h1>
-
-        It's Official!! ♡
-
-      </h1>
+      <h1>It's Official!! ♡</h1>
 
       <p>
 
@@ -490,13 +520,15 @@
 
       <div class="buttons">
 
-        <button onclick="restart()">
+        <button type="button"
+                onclick="restart()">
 
           read again ♡
 
         </button>
 
-        <button class="download-btn"
+        <button type="button"
+                class="download-btn"
                 onclick="downloadContract()">
 
           ↓ Download Our Forever Contract ♡
@@ -509,12 +541,6 @@
 
   </section>
 
-
-  <!-- PDF LIBRARY -->
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-
-  <!-- WEBSITE JAVASCRIPT -->
 
   <script src="./script.js"></script>
 
