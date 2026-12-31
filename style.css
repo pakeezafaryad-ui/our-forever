@@ -1,1 +1,371 @@
-*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(circle,#fff9fc,#ffd9e8);color:#713e50;font:16px Georgia,serif;text-align:center;padding:20px}main{width:min(100%,370px)}.page{display:none;animation:fade .45s ease;padding:30px 18px}.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}p{line-height:1.7}h2{font-size:24px}button{font:inherit;color:#713e50;background:#fff5f9;border:1px solid #b97b92;border-radius:18px;padding:9px 18px;margin:10px 4px;cursor:pointer}button:hover{background:#f9bdd3}.cat{width:105px;mix-blend-mode:multiply}.photo{background:white;padding:18px 12px;width:210px;margin:auto;box-shadow:0 5px 18px #a65e7930;transform:rotate(-3deg)}.photo img{width:100%;display:block;margin:12px 0}.photo small{font-size:10px}.letter{background:#fffafd;box-shadow:0 5px 20px #a65e7920;text-align:left;border-radius:6px}.envelope{font-size:70px;cursor:pointer;text-align:center}input[type=text],input:not([type]){width:100%;padding:12px;border:1px solid #dca9bb;border-radius:8px;margin-top:16px;font:inherit}label{display:block;line-height:1.6}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+
+    display: grid;
+    place-items: center;
+
+    background: radial-gradient(
+        ellipse at center,
+        #fff0f6 0%,
+        #f7bad2 55%,
+        #ed8eb7 100%
+    );
+
+    color: #852345;
+
+    font-family: Georgia, serif;
+    font-size: 18px;
+
+    text-align: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+main {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 480px);
+}
+
+.page {
+    display: none;
+    padding: 30px 18px;
+}
+
+.active {
+    display: block;
+    animation: fade 0.5s ease;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+    font-family: Georgia, serif;
+    font-style: italic;
+
+    font-size: clamp(28px, 6vw, 40px);
+    line-height: 1.2;
+
+    color: #a51650;
+
+    margin: 25px 0;
+}
+
+p {
+    font-size: 20px;
+    line-height: 1.7;
+}
+
+button {
+    font-family: Georgia, serif;
+    font-size: 19px;
+
+    color: white;
+    background: #b52c64;
+
+    border: 1px solid #9b174e;
+    border-radius: 30px;
+
+    padding: 12px 25px;
+    margin: 12px 5px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    box-shadow: 0 4px 12px #a5165030;
+}
+
+button:hover {
+    background: #8f1649;
+    transform: scale(1.08);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* Cute original pictures */
+
+.cat {
+    width: 170px;
+    max-width: 75%;
+
+    mix-blend-mode: multiply;
+}
+
+/* Photo booth */
+
+.photo {
+    background: #fffafa;
+
+    padding: 18px 15px;
+
+    width: min(85%, 300px);
+
+    margin: 20px auto;
+
+    box-shadow: 0 8px 25px #a5165040;
+
+    transform: rotate(-3deg);
+
+    color: #9c2355;
+
+    transition: 0.3s ease;
+}
+
+.photo:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+.photo img {
+    width: 100%;
+    max-height: 320px;
+
+    display: block;
+    object-fit: cover;
+
+    margin: 15px 0;
+}
+
+.photo small {
+    font-size: 14px;
+}
+
+.photo b {
+    font-size: 22px;
+}
+
+/* Upload button */
+
+.upload {
+    display: block;
+
+    width: fit-content;
+    max-width: 100%;
+
+    margin: 25px auto;
+
+    padding: 12px 20px;
+
+    background: #f9c6dc;
+
+    border: 1px dashed #b52c64;
+    border-radius: 15px;
+
+    color: #8f1649;
+
+    cursor: pointer;
+}
+
+.upload input {
+    display: block;
+
+    width: 100%;
+    max-width: 220px;
+
+    margin-top: 12px;
+
+    font-family: Georgia, serif;
+    font-size: 12px;
+}
+
+.personal-photo {
+    display: none;
+    transform: rotate(3deg);
+}
+
+/* Love letter and contract */
+
+.letter {
+    background: #fff0f6;
+
+    border: 2px solid #db739d;
+    border-radius: 12px;
+
+    padding: 30px 25px;
+
+    text-align: left;
+
+    box-shadow: 0 10px 30px #a5165030;
+}
+
+.letter h2 {
+    text-align: center;
+}
+
+/* Envelope */
+
+.envelope {
+    font-size: 85px;
+
+    cursor: pointer;
+
+    text-align: center;
+
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+/* Contract picture */
+
+.contract-photo {
+    display: none;
+
+    float: right;
+
+    width: 100px;
+    height: 100px;
+
+    object-fit: cover;
+
+    border: 4px solid white;
+
+    border-radius: 5px;
+
+    box-shadow: 0 3px 12px #a5165050;
+
+    margin: 0 0 12px 12px;
+
+    transform: rotate(5deg);
+}
+
+/* Agreement and signature */
+
+.agreement {
+    display: block;
+
+    font-weight: bold;
+
+    margin: 25px 0;
+
+    line-height: 1.6;
+}
+
+input[type="checkbox"] {
+    accent-color: #b52c64;
+
+    width: 18px;
+    height: 18px;
+}
+
+input[type="text"] {
+    width: 100%;
+
+    padding: 14px;
+
+    border: 1px solid #d96c98;
+
+    border-radius: 10px;
+
+    background: white;
+
+    color: #852345;
+
+    font-family: Georgia, serif;
+
+    font-size: 17px;
+}
+
+#error {
+    color: #c2164f;
+    font-size: 15px;
+}
+
+/* Falling roses */
+
+#roses {
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 0;
+}
+
+.rose {
+    position: absolute;
+
+    top: -50px;
+
+    opacity: 0.75;
+
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translate(0, 0)
+                   rotate(0deg);
+    }
+
+    50% {
+        transform: translate(35px, 55vh)
+                   rotate(180deg);
+    }
+
+    100% {
+        transform: translate(-25px, 110vh)
+                   rotate(360deg);
+    }
+}
+
+/* Mobile view */
+
+@media (max-width: 450px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .letter {
+        padding: 20px 16px;
+    }
+
+    .contract-photo {
+        width: 75px;
+        height: 75px;
+    }
+
+    p {
+        font-size: 18px;
+    }
+
+    .envelope {
+        font-size: 70px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rose,
+    .envelope {
+        animation: none;
+    }
+}
