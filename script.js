@@ -95,7 +95,136 @@ document.getElementById("photoInput")
 });
 
 
-/* Generate personalized signed contract */
+/* Load PDF library */
+
+const pdfLibrary = document.createElement("script");
+
+pdfLibrary.src =
+    "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";
+
+document.head.appendChild(pdfLibrary);
+
+
+/* Create download button */
+
+const signedContract =
+    document.querySelector(".signed-contract");
+
+const downloadButton =
+    document.createElement("button");
+
+downloadButton.id = "downloadContract";
+
+downloadButton.innerHTML =
+    "↓ Download Signed Contract ♡";
+
+downloadButton.style.background = "#8f1649";
+downloadButton.style.display = "block";
+downloadButton.style.margin = "20px auto";
+
+signedContract.appendChild(downloadButton);
+
+
+/* Download personalized contract */
+
+downloadButton.onclick = async function () {
+
+    if (typeof html2pdf === "undefined") {
+
+        alert("Please wait a moment and try again ♡");
+
+        return;
+    }
+
+    downloadButton.textContent =
+        "Creating your contract... ♡";
+
+    downloadButton.disabled = true;
+
+    const options = {
+
+        margin: 10,
+
+        filename: "Our-Forever-Contract.pdf",
+
+        image: {
+            type: "jpeg",
+            quality: 0.98
+        },
+
+        html2canvas: {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: "#fff7f9",
+
+            onclone: function (documentClone) {
+
+                const contract =
+                    documentClone.querySelector(
+                        ".signed-contract"
+                    );
+
+                contract.style.display = "block";
+                contract.style.width = "700px";
+                contract.style.maxWidth = "100%";
+                contract.style.boxShadow = "none";
+
+                /* Hide buttons from PDF */
+
+                contract.querySelectorAll("button")
+                    .forEach(function (button) {
+
+                        button.style.display = "none";
+                    });
+
+                /* Prevent signature splitting */
+
+                contract.querySelectorAll(
+                    "p, .signature-area"
+                ).forEach(function (element) {
+
+                    element.style.breakInside = "avoid";
+                });
+            }
+        },
+
+        jsPDF: {
+            unit: "mm",
+            format: "a4",
+            orientation: "portrait"
+        },
+
+        pagebreak: {
+            mode: ["css", "legacy"]
+        }
+    };
+
+    try {
+
+        await document.fonts.ready;
+
+        await html2pdf()
+            .set(options)
+            .from(signedContract)
+            .save();
+
+    } catch (error) {
+
+        alert(
+            "Something went wrong. Please try downloading again ♡"
+        );
+
+    } finally {
+
+        downloadButton.disabled = false;
+
+        downloadButton.innerHTML =
+            "↓ Download Signed Contract ♡";
+    }
+};
+
+
+/* Sign personalized contract */
 
 function sign() {
 
@@ -118,8 +247,6 @@ function sign() {
 
     error.textContent = "";
 
-    /* Insert user's name */
-
     document.getElementById("admitName").textContent =
         name;
 
@@ -128,8 +255,6 @@ function sign() {
 
     document.getElementById("printedName").textContent =
         name;
-
-    /* Automatically insert signing date */
 
     const today = new Date();
 
@@ -144,8 +269,6 @@ function sign() {
 
     document.getElementById("signedDate").textContent =
         "Signed on " + formattedDate + " ♡";
-
-    /* Open final signed contract */
 
     next();
 }
